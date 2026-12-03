@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette – Espace d'administration PRO.SAD</title>
+<style>
+  /* COULEURS PROVISOIRES – à remplacer par les codes extraits du logo officiel */
+  :root{--g:#1F7A3F;--g50:#EAF4EE;--o:#E8781E;--o50:#FDF1E7;--ink:#1B2620;--muted:#5B6760;--line:#E6EAE7;--bg:#F7F8F7}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:14px}
+  a{color:inherit;text-decoration:none}
+  .demo-banner{background:var(--o50);color:#8A4210;font-size:13px;text-align:center;padding:8px}
+  .app{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 34px)}
+  @media(max-width:900px){.app{grid-template-columns:1fr}aside{display:none}}
+  aside{background:#fff;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+  .brand{font-weight:800;font-size:18px;padding:0 10px 18px}.brand b{color:var(--g)}.brand i{color:var(--o);font-style:normal}
+  .grp{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--muted);padding:16px 10px 6px;text-transform:uppercase}
+  .item{display:flex;justify-content:space-between;padding:9px 10px;border-radius:10px;color:var(--muted)}
+  .item:hover{background:var(--bg)} .item.on{background:var(--g50);color:var(--g);font-weight:600}
+  .item.lock{opacity:.45} .item .c{background:var(--o);color:#fff;border-radius:999px;font-size:11px;padding:0 7px;font-weight:700}
+  .user{margin-top:auto;border-top:1px solid var(--line);padding:14px 10px 0}
+  .user small{display:block;color:var(--muted)}
+  .role{display:inline-block;margin-top:6px;font-size:11px;font-weight:600;background:var(--o50);color:#A4500F;border-radius:999px;padding:2px 9px}
+  main{padding:28px 34px;display:grid;gap:22px;align-content:start}
+  .top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+  h1{font-size:26px;letter-spacing:-.02em} .sub{color:var(--muted)}
+  .btn{display:inline-flex;gap:6px;align-items:center;padding:10px 16px;border-radius:10px;font-weight:600;background:var(--g);color:#fff}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:1100px){.kpis{grid-template-columns:1fr 1fr}}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .kpi small{color:var(--muted)} .kpi b{display:block;font-size:28px;margin-top:4px;letter-spacing:-.02em}
+  .kpi em{font-style:normal;font-size:12px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}
+  @media(max-width:1100px){.grid{grid-template-columns:1fr}}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  .panel h2{font-size:16px;margin-bottom:14px;display:flex;justify-content:space-between}
+  .panel h2 a{font-size:13px;color:var(--g);font-weight:600}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
+  td{padding:11px 6px;border-bottom:1px solid var(--line)}
+  .st{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+  .s-draft{background:#EEF0EF;color:#46504A}.s-rev{background:var(--o50);color:#A4500F}.s-pub{background:var(--g50);color:var(--g)}
+  .demo{font-size:11px;color:#A4500F}
+  .todo li{list-style:none;display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .todo li:last-child{border:0}
+  .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;font-weight:700}
+  .ic.g{background:var(--g50);color:var(--g)}.ic.o{background:var(--o50);color:var(--o)}
+  .perm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:700px){.perm{grid-template-columns:1fr}}
+  .perm div{border:1px dashed var(--line);border-radius:10px;padding:12px}
+  .perm b{display:block;margin-bottom:4px}
+  .ok{color:var(--g)} .no{color:#9AA39D}
+  .note{font-size:12px;color:var(--muted);background:var(--bg);border-radius:10px;padding:10px 12px}
+</style>
+</head>
+<body>
+<div class="demo-banner">MAQUETTE – Données affichées : « Exemple de démonstration – à remplacer » · Couleurs provisoires</div>
+<div class="app">
+  <aside aria-label="Menu d'administration">
+    <div class="brand"><b>PRO</b>.<i>SAD</i> · Espace</div>
+    <a class="item on" href="#">Tableau de bord</a>
+    <a class="item" href="#">À relire <span class="c">3</span></a>
+    <div class="grp">Contenus publics</div>
+    <a class="item" href="#">Actualités &amp; événements</a>
+    <a class="item" href="#">Projets</a>
+    <a class="item" href="#">Bibliothèque</a>
+    <a class="item" href="#">Médiathèque</a>
+    <a class="item" href="#">Partenaires</a>
+    <a class="item" href="#">Ma commission</a>
+    <div class="grp">Interne</div>
+    <a class="item" href="#">Documents internes</a>
+    <a class="item" href="#">Messages reçus <span class="c">2</span></a>
+    <a class="item lock" href="#" title="Accès réservé au Secrétariat général">🔒 Membres (données personnelles)</a>
+    <a class="item lock" href="#" title="Accès réservé à la Responsabilité financière">🔒 Finances</a>
+    <a class="item lock" href="#" title="Accès réservé à l'Administrateur général">🔒 Utilisateurs &amp; rôles</a>
+    <div class="user"><b>Prénom Nom</b><small>Exemple de démonstration</small><span class="role">Commission communication</span></div>
+  </aside>
+
+  <main>
+    <div class="top">
+      <div><h1>Bonjour 👋</h1><p class="sub">Vue adaptée à votre rôle : <b>Commission communication</b></p></div>
+      <div style="display:flex;gap:10px"><a class="btn ghost" href="#">Voir le site</a><a class="btn" href="#">+ Nouvelle publication</a></div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><small>Publications en ligne</small><b>—</b><em>calculé depuis la base</em></div>
+      <div class="kpi"><small>En attente de relecture</small><b>3</b><em class="demo">Exemple de démonstration</em></div>
+      <div class="kpi"><small>Projets publiés</small><b>—</b><em>calculé depuis la base</em></div>
+      <div class="kpi"><small>Ressources publiques</small><b>—</b><em>calculé depuis la base</em></div>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>Contenus récents <a href="#">Tout voir →</a></h2>
+        <table>
+          <thead><tr><th>Titre</th><th>Type</th><th>Proposé par</th><th>Statut</th></tr></thead>
+          <tbody>
+            <tr><td>Titre d'article<br><span class="demo">Exemple de démonstration – à remplacer</span></td><td>Actualité</td><td>C. scientifique</td><td><span class="st s-rev">En relecture</span></td></tr>
+            <tr><td>Titre d'événement<br><span class="demo">Exemple de démonstration – à remplacer</span></td><td>Événement</td><td>C. organisation</td><td><span class="st s-rev">En relecture</span></td></tr>
+            <tr><td>Intitulé de l'appel<br><span class="demo">Exemple de démonstration – à remplacer</span></td><td>Appel à candidatures</td><td>Secrétariat général</td><td><span class="st s-draft">Brouillon</span></td></tr>
+            <tr><td>Titre de communiqué<br><span class="demo">Exemple de démonstration – à remplacer</span></td><td>Communiqué</td><td>C. communication</td><td><span class="st s-pub">Publié</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h2>À faire</h2>
+        <ul class="todo">
+          <li><span class="ic o">!</span><div><b>3 contenus à relire</b><br><span class="sub">Vous seul(e) pouvez les mettre en ligne</span></div></li>
+          <li><span class="ic o">✉</span><div><b>2 messages de contact</b><br><span class="sub">Formulaire « Contact »</span></div></li>
+          <li><span class="ic g">🖼</span><div><b>Images sans texte alternatif</b><br><span class="sub">Obligatoire avant publication</span></div></li>
+          <li><span class="ic g">ⓘ</span><div><b>Page « Vision 2032 »</b><br><span class="sub">Contenu « À compléter »</span></div></li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Vos droits (Commission communication)</h2>
+      <div class="perm">
+        <div><b class="ok">✔ Publier</b>Actualités, événements, communiqués, médias, appels</div>
+        <div><b class="ok">✔ Modifier</b>Page de la commission, logos partenaires, mise en forme des ressources</div>
+        <div><b class="no">✖ Aucun accès</b>Données personnelles des membres, finances, utilisateurs</div>
+      </div>
+      <p class="note" style="margin-top:12px">Les droits sont appliqués par la base de données (Row Level Security) et vérifiés côté serveur : masquer un menu n'est jamais la seule protection.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>
